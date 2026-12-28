@@ -5,8 +5,8 @@ public:
            int ans = 0 ;
 
            for(int i = 1; i < arr.size(); i++){
-            int v1 = arr[i] - minprice;
-            ans = max(ans,v1);
+            int profit = arr[i] - minprice;
+            ans = max(ans,profit);
             minprice = min(minprice,arr[i]);
            }
            return ans;
