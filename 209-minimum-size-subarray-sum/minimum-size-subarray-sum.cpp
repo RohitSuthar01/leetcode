@@ -1,32 +1,29 @@
+
 class Solution {
 public:
-    int minSubArrayLen(int target, vector<int>& nums) {
+    int minSubArrayLen(int target, vector<int>& arr) {
 
-        int left = 0;
+        int n = arr.size();
         int sum = 0;
-        int minLen = INT_MAX;
+        int res = INT_MAX;
+        int low = 0, high = 0;
+        while(high < n){
+            sum += arr[high];
+            while(sum >= target){
 
-        for (int right = 0; right < nums.size(); right++) {
+                int len = high-low+1;
+                res = min(res,len);
 
-           
-            sum += nums[right];
-
-            // Jab sum target ke equal ya greater ho
-            while (sum >= target) {
-
-                // Current window ki length
-                minLen = min(minLen, right - left + 1);
-
-                // Left wala element remove
-                sum -= nums[left];
-                left++;
+                sum = sum-arr[low];
+                low++;
             }
+            high++;
         }
 
-        // Agar koi valid subarray nahi mila
-        if (minLen == INT_MAX)
+        if(res == INT_MAX){
             return 0;
+        }
 
-        return minLen;
+        return res;
     }
 };
